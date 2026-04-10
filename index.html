@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday vicky 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+}
+
+.section { display: none; }
+#loginPage { display: block; }
+
+button {
+    padding: 12px;
+    margin: 15px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 300px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+
+img {
+    width: 40%;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+/* BIG VIDEO STYLE */
+.video-container {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+iframe {
+    width: 95%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+}
+
+/* HEART ANIMATION */
+.heart {
+    position: fixed;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="section">
+    <h1>Made with love 💖</h1>
+    <input id="username" placeholder="Enter the name only i will call u :"><br>
+    <input id="password" type="password" placeholder="Enter our birth date:"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- MESSAGE -->
+<div id="page1" class="section">
+    <h2>💌 Message</h2>
+    <p>
+Hey Vicky… Happy Birthday myyy Magnet 💖🎂
+
+I don’t even know where to start, because no matter how much I say, it will never be enough for what you mean to me.
+
+You are my comfort, my happiness, my safe place 💖
+
+I promise you this… no matter what happens, I will never let you feel alone.
+
+Once again, happiesttttt birthdayyy my love 💖
+    </p>
+    <button onclick="nextPage('page2')">Next ❤️</button>
+</div>
+
+<!-- SPECIAL -->
+<div id="page2" class="section">
+    <h2>❤️ Why You Are Special</h2>
+    <ul>
+        <li>You support me</li>
+        <li>You make me smile</li>
+        <li>You understand me</li>
+    </ul>
+    <button onclick="nextPage('page3')">Next 🖼️</button>
+</div>
+
+<!-- MEMORIES -->
+<div id="page3" class="section">
+    <h2>🖼️ Memories</h2>
+    <img src="memory1.jpg">
+    <img src="memory2.jpg">
+    <img src="memory3.jpg">
+    <img src="memory4.jpg">
+    <button onclick="nextPage('page4')">Next 🎧</button>
+</div>
+
+<!-- VOICE -->
+<div id="page4" class="section">
+    <h2>🎧 Voice Note</h2>
+    <audio controls>
+        <source src="voice.mp3">
+    </audio>
+    <button onclick="nextPage('page5')">Next 🎮</button>
+</div>
+
+<!-- GAME -->
+<div id="page5" class="section">
+    <h2>🎮 Catch My Heart</h2>
+    <p id="score">0</p>
+    <button id="heartBtn">💖</button>
+    <button onclick="nextPage('page6')">Next 🔒</button>
+</div>
+
+<!-- SECRET -->
+<div id="page6" class="section">
+    <h2>🔒 Secret</h2>
+    <input id="secretInput">
+    <button onclick="unlock()">open it magnet</button>
+    <p id="msg"></p>
+    <button onclick="nextPage('page7')">Next 🎁</button>
+</div>
+
+<!-- FINAL VIDEO PAGE -->
+<div id="page7" class="section">
+    <h2>our sweet memories...</h2>
+
+    <div class="video-container">
+        <iframe 
+          src="https://drive.google.com/file/d/1KWPYTrrclW1jCZQwMTMmNTFK29pMnfy6/preview"
+          allow="autoplay">
+        </iframe>
+    </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+
+function login(){
+    if(username.value.toLowerCase()=="vicky" && password.value=="11"){
+        showPage("page1");
+        music.play();
+    } else alert("Wrong");
+}
+
+function showPage(id){
+    document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+function nextPage(id){
+    showPage(id);
+}
+
+let score=0;
+heartBtn.onclick=()=>{
+    score++;
+    document.getElementById("score").innerText=score;
+};
+
+function unlock(){
+    if(secretInput.value=="magnet"){
+        msg.innerText="I will always stay with you 💖";
+    }
+}
+
+function stopMusic(){
+    music.pause();
+}
+
+/* HEARTS */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
